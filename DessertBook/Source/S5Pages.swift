@@ -11,7 +11,7 @@ struct U2:View {
    NavigationStack{V2()}.tabItem{Label(d8("favorites"),systemImage:"heart")}.tag(3)
   }.tint(p9berry).sheet(isPresented:$settings){NavigationStack{Y8()}}
    .sheet(item:$linked){r in NavigationStack{I8(r:r).toolbar{ToolbarItem(placement:.topBarLeading){Button(d8("close")){linked=nil}}}}}
-   .onOpenURL{ url in if url.host=="planner"{tab=2}else if url.host=="shopping"{tab=1}else if url.host=="recipe",let id=URLComponents(url:url,resolvingAgainstBaseURL:false)?.queryItems?.first(where:{$0.name=="id"})?.value {linked=z.recipes.first{$0.id==id}}else{tab=0} }
+   .onNativeURL{ url in if url.host=="planner"{tab=2}else if url.host=="shopping"{tab=1}else if url.host=="recipe",let id=URLComponents(url:url,resolvingAgainstBaseURL:false)?.queryItems?.first(where:{$0.name=="id"})?.value {linked=z.recipes.first{$0.id==id}}else{tab=0} }
    .alert(d8("notice"),isPresented:Binding(get:{z.message != nil},set:{if !$0{let old=z.message;DispatchQueue.main.async{if z.message==old{z.message=nil}}}})){Button(d8("ok"),role:.cancel){}}message:{Text(z.message ?? "")}
  }
 }
